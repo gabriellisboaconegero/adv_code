@@ -4,7 +4,6 @@ use std::error::Error;
 use std::env;
 use std::process;
 use regex::Regex;
-use std::mem;
 use std::collections::HashSet;
 
 #[derive(Debug, Copy, Clone)]
@@ -102,25 +101,20 @@ fn part1(input: &InputType) -> i32 {
 
 fn part2(input: &InputType) -> i32 {
     let mut hs: HashSet<i32> = HashSet::new();
-    let mut hs_t: HashSet<i32> = HashSet::new();
-    hs.insert(0);
+    let mut q: Vec<i32> = vec![];
+    q.push(0);
 
-    loop {
-        for op in input {
-            for v in hs.iter().copied() {
+    while q.len() > 0 {
+        if let Some(v) = q.pop() {
+            for op in input {
                 let n = op.aply(v);
-                if n.checked_ilog10().unwrap_or(0) + 1 <= 4 {
-                    hs_t.insert(op.aply(v));
+                if n.checked_ilog10().unwrap_or(0) + 1 <= 4 &&
+                   !hs.contains(&n) {
+                    hs.insert(n);
+                    q.push(n);
                 }
-            }
-        } 
-
-        if hs == hs_t {
-            break;
+            } 
         }
-
-        mem::swap(&mut hs, &mut hs_t);
-        hs_t.clear();
     }
 
     hs
