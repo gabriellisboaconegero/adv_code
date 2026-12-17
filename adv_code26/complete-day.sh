@@ -26,5 +26,4 @@ case $res in
     y|Y|'') ;;
     *) exit ;;
 esac
-git add .
 git commit -m "$str"
