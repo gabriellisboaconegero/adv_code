@@ -13,7 +13,7 @@ elif ! [[ $1 =~ $re ]]; then
     exit 1
 fi
 
-str="dia $(printf '%02d/25' $1) feito "
+str="dia $(printf '%02d/26' $1) feito "
 for i in $(seq $1); do
     str+='!'
 done
